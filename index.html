@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookNotes - تطبيق القراءة والملاحظات</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- الهيدر -->
+        <header class="header">
+            <h1 class="app-title">📚 BookNotes</h1>
+            <p class="app-subtitle">تطبيق القراءة والملاحظات</p>
+        </header>
+
+        <!-- الإحصائيات -->
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-number" id="booksCount">0</div>
+                <div class="stat-label">كتاب</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="notesCount">0</div>
+                <div class="stat-label">ملاحظة</div>
+            </div>
+        </div>
+
+        <!-- الأزرار الرئيسية -->
+        <div class="actions">
+            <button class="action-btn" onclick="showAddBook()">
+                <span class="icon">📖</span>
+                إضافة كتاب جديد
+            </button>
+            <button class="action-btn" onclick="showAddNote()">
+                <span class="icon">✏️</span>
+                إضافة ملاحظة
+            </button>
+            <button class="action-btn" onclick="showLibrary()">
+                <span class="icon">📚</span>
+                عرض المكتبة
+            </button>
+            <button class="action-btn" onclick="showNotes()">
+                <span class="icon">📝</span>
+                عرض الملاحظات
+            </button>
+        </div>
+
+        <!-- منطقة المحتوى -->
+        <div id="contentArea" class="content-area">
+            <!-- المحتوى يعرض هنا -->
+        </div>
+    </div>
+
+    <!-- نافذة إضافة كتاب -->
+    <div id="addBookModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>📖 إضافة كتاب جديد</h2>
+                <button class="close-btn" onclick="closeModal('addBookModal')">✕</button>
+            </div>
+            <div class="modal-body">
+                <input type="text" id="bookTitle" placeholder="عنوان الكتاب" class="input-field">
+                <input type="text" id="bookAuthor" placeholder="اسم المؤلف (اختياري)" class="input-field">
+                <textarea id="bookContent" placeholder="محتوى الكتاب..." class="textarea-field" rows="6"></textarea>
+                <button class="save-btn" onclick="saveBook()">حفظ الكتاب</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة إضافة ملاحظة -->
+    <div id="addNoteModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>✏️ إضافة ملاحظة</h2>
+                <button class="close-btn" onclick="closeModal('addNoteModal')">✕</button>
+            </div>
+            <div class="modal-body">
+                <input type="text" id="noteTitle" placeholder="عنوان الملاحظة" class="input-field">
+                <textarea id="noteContent" placeholder="محتوى الملاحظة..." class="textarea-field" rows="6"></textarea>
+                <button class="save-btn" onclick="saveNote()">حفظ الملاحظة</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة القراءة -->
+    <div id="readModal" class="modal">
+        <div class="modal-content large-modal">
+            <div class="modal-header">
+                <h2 id="readTitle">قراءة الكتاب</h2>
+                <button class="close-btn" onclick="closeModal('readModal')">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="book-content" id="readContent"></div>
+                <div class="tools">
+                    <button class="tool-btn" onclick="copySelectedText()">نسخ النص</button>
+                    <button class="tool-btn" onclick="translateSelectedText()">ترجمة</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
